@@ -1,0 +1,45 @@
+services:
+  backend8080:
+    image: python:3.11-slim
+    command: python -m http.server 8080
+    working_dir: /usr/src/app
+    volumes:
+      - ./server8080:/usr/src/app
+    network_mode: host
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  backend8081:
+    image: python:3.11-slim
+    command: python -m http.server 8081
+    working_dir: /usr/src/app
+    volumes:
+      - ./server8081:/usr/src/app
+    network_mode: host
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  backend8082:
+    image: python:3.11-slim
+    command: python -m http.server 8082
+    working_dir: /usr/src/app
+    volumes:
+      - ./server8082:/usr/src/app
+    network_mode: host
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  load_balancer:
+    build:
+      context: .
+    network_mode: host
+    depends_on:
+      - backend8080
+      - backend8081
+      - backend8082
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
